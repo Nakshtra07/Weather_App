@@ -1,8 +1,247 @@
-.InfoBox{
-    text-align:center;
+.InfoBox {
+  width: 100%;
+  margin-top: 20px;
 }
 
-.cardContainer{
-    display:flex;
-    justify-content: center;
+.dashboardGrid {
+  align-items: stretch;
+}
+
+/* Column 1: Summary */
+.summaryColumn {
+  text-align: left;
+}
+
+.flexSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mainTemperature {
+  font-size: 4.5rem !important;
+  line-height: 1 !important;
+  color: #fff;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.currentDate {
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.feelsLikeText {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.weatherTextDesc {
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 320px;
+}
+
+/* Column 2: Details */
+.detailsColumn {
+  text-align: left;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  padding-left: 32px !important;
+}
+
+.columnHeader {
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.detailsList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.detailIcon {
+  font-size: 20px !important;
+}
+
+/* Column 3: Hourly Card */
+.hourlyColumn {
+  display: flex;
+  align-items: center;
+}
+
+.hourlyGlassCard {
+  background: rgba(9, 13, 22, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hourlyPeriodsHeader {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.periodHeaderCell {
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.periodHeaderCell:last-child {
+  border-right: none;
+}
+
+.hourlyColumnsContainer {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  padding: 18px 4px;
+}
+
+.hourlyDataCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hourlyDataCol:last-child {
+  border-right: none;
+}
+
+.hourlyDataTemp {
+  font-size: 0.95rem !important;
+  color: #fff;
+}
+
+.hourlyDataTime {
+  font-size: 0.7rem !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Bottom Forecast */
+.tabsHeader {
+  display: flex;
+  gap: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+
+.tabItem {
+  font-weight: 800 !important;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.5);
+  position: relative;
+  letter-spacing: 1.5px;
+  font-size: 0.85rem !important;
+}
+
+.activeTab {
+  color: #fbc531;
+}
+
+.activeTab::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #fbc531;
+}
+
+.forecastDaysContainer {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.forecastDayCard {
+  background: rgba(9, 13, 22, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 20px 14px;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.forecastDayCard:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.forecastDayName {
+  font-size: 0.85rem !important;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.forecastDayDate {
+  font-size: 0.72rem !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.forecastDayDesc {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.2px;
+}
+
+/* Responsiveness */
+@media (max-width: 960px) {
+  .detailsColumn {
+    border-left: none;
+    padding-left: 16px !important;
+    margin-top: 10px;
+  }
+  
+  .forecastDaysContainer {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .forecastDaysContainer {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  
+  .hourlyColumnsContainer {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  
+  .hourlyColumnsContainer .hourlyDataCol {
+    border-right: none;
+  }
+  
+  .hourlyPeriodsHeader {
+    display: none;
+  }
+  
+  .mainTemperature {
+    font-size: 3.5rem !important;
+  }
 }
